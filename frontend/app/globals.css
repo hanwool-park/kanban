@@ -1,13 +1,26 @@
 @import "tailwindcss";
 
+/*
+  팔레트: Black + Silver, crimson pop (60 / 30 / 10), 다크 테마
+  - 블랙 60%: canvas(페이지), surface(컬럼), raised(카드, 폼), line(테두리)
+  - 실버 30%: silver(텍스트, 아이콘), muted(보조 텍스트)
+  - 크림슨 10%: 강조선, 드롭 대상 컬럼, 드래그 중인 카드, 제출 버튼, 삭제 호버에만 사용.
+    canvas 위 대비가 3.9:1이라 작은 글자에는 쓰지 않는다. 크림슨 위 글자는 흰색(5.0:1).
+*/
 @theme {
-  --color-accent: #ecad0a;
-  --color-primary: #209dd7;
-  --color-secondary: #753991;
-  --color-navy: #032147;
-  --color-muted: #888888;
+  --color-canvas: #0b0b0c;
+  --color-surface: #141416;
+  --color-raised: #1c1c1f;
+  --color-line: #2a2a2e;
+  --color-silver: #c0c0c0;
+  --color-muted: #8b8b90;
+  --color-crimson: #dc143c;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+}
+
+:root {
+  color-scheme: dark;
 }

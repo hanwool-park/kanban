@@ -17,7 +17,7 @@ export default function AddCardForm({ onAdd }: { onAdd: (title: string, details:
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-muted transition hover:bg-white hover:text-primary"
+        className="flex w-full items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-muted transition hover:bg-raised hover:text-silver"
       >
         <Plus size={16} />
         Add card
@@ -33,7 +33,7 @@ export default function AddCardForm({ onAdd }: { onAdd: (title: string, details:
         close();
       }}
       onKeyDown={(e) => e.key === "Escape" && close()}
-      className="space-y-2 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200"
+      className="space-y-2 rounded-xl bg-raised p-3 ring-1 ring-line"
     >
       <input
         autoFocus
@@ -41,7 +41,7 @@ export default function AddCardForm({ onAdd }: { onAdd: (title: string, details:
         placeholder="Card title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-sm text-navy outline-none placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
+        className="w-full rounded-md border border-line bg-canvas px-2.5 py-1.5 text-sm text-silver outline-none placeholder:text-muted focus:border-silver/60 focus:ring-2 focus:ring-silver/20"
       />
       <textarea
         aria-label="Card details"
@@ -49,20 +49,20 @@ export default function AddCardForm({ onAdd }: { onAdd: (title: string, details:
         rows={3}
         value={details}
         onChange={(e) => setDetails(e.target.value)}
-        className="w-full resize-none rounded-md border border-slate-200 px-2.5 py-1.5 text-sm text-navy outline-none placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
+        className="w-full resize-none rounded-md border border-line bg-canvas px-2.5 py-1.5 text-sm text-silver outline-none placeholder:text-muted focus:border-silver/60 focus:ring-2 focus:ring-silver/20"
       />
       <div className="flex items-center gap-2">
         <button
           type="submit"
           disabled={!title.trim()}
-          className="rounded-md bg-secondary px-3 py-1.5 text-sm font-medium text-white transition hover:bg-secondary/90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-md bg-crimson px-3 py-1.5 text-sm font-medium text-white transition hover:bg-crimson/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Add card
         </button>
         <button
           type="button"
           onClick={close}
-          className="rounded-md px-3 py-1.5 text-sm font-medium text-muted transition hover:text-navy"
+          className="rounded-md px-3 py-1.5 text-sm font-medium text-muted transition hover:text-silver"
         >
           Cancel
         </button>

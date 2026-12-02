@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import Board from "./Board";
 
 const column = (name: string) => screen.getByRole("region", { name });
@@ -41,6 +41,23 @@ describe("Board", () => {
     expect(cardTitles("To Do")).toEqual(["Landing page copy", "Pricing page design", "Write release notes"]);
     expect(within(todo).getByRole("button", { name: "Write release notes" })).toHaveTextContent("Cover the main features.");
     expect(within(todo).queryByRole("textbox", { name: "Card title" })).not.toBeInTheDocument();
+  });
+
+  // http로 IP 주소에 접속하면 보안 컨텍스트가 아니라서 crypto.randomUUID가 없다
+  it("adds cards when crypto.randomUUID is unavailable", async () => {
+    vi.stubGlobal("crypto", {});
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    const user = userEvent.setup();
+    render(<Board />);
+    const todo = column("To Do");
+    for (const title of ["First", "Second"]) {
+      await user.click(within(todo).getByRole("button", { name: "Add card" }));
+      await user.type(within(todo).getByRole("textbox", { name: "Card title" }), title);
+      await user.click(within(todo).getByRole("button", { name: "Add card" }));
+    }
+    expect(cardTitles("To Do")).toEqual(["Landing page copy", "Pricing page design", "First", "Second"]);
   });
 
   it("does not allow adding a card without a title", async () => {

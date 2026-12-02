@@ -19,6 +19,9 @@ import { initialColumns } from "@/lib/initialData";
 import BoardColumn from "./BoardColumn";
 import { CardContent } from "./KanbanCard";
 
+// crypto.randomUUID는 https나 localhost에서만 있어서, IP 주소로 열면 카드 추가 때 앱 전체가 사라졌다
+let nextCardId = 0;
+
 export default function Board() {
   const [columns, setColumns] = useState(initialColumns);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -75,9 +78,10 @@ export default function Board() {
               column={column}
               highlighted={column.id === targetColumnId}
               onRename={(title) => setColumns((cols) => renameColumn(cols, column.id, title))}
-              onAddCard={(title, details) =>
-                setColumns((cols) => addCard(cols, column.id, { id: crypto.randomUUID(), title, details }))
-              }
+              onAddCard={(title, details) => {
+                const card = { id: `new-card-${++nextCardId}`, title, details };
+                setColumns((cols) => addCard(cols, column.id, card));
+              }}
               onDeleteCard={(cardId) => setColumns((cols) => deleteCard(cols, cardId))}
             />
           ))}

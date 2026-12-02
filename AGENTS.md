@@ -27,11 +27,11 @@
 
 ## Color Scheme
 
-- Accent Yellow: `#ecad0a` - accent lines, highlights
-- Blue Primary: `#209dd7` - links, key sections
-- Purple Secondary: `#753991` - submit buttons, important actions
-- Dark Navy: `#032147` - main headings
-- Gray Text: `#888888` - supporting text, labels
+Palette "Black + Silver, crimson pop" (60 / 30 / 10), dark theme. Tokens are in `frontend/app/globals.css`.
+
+- Black (60%): page `#0b0b0c` (`canvas`), columns `#141416` (`surface`), cards and forms `#1c1c1f` (`raised`), borders `#2a2a2e` (`line`)
+- Silver (30%): text and icons `#c0c0c0` (`silver`), supporting text `#8b8b90` (`muted`)
+- Crimson (10%): `#dc143c` (`crimson`) for the accent line, drop target column, dragged card, submit button and delete hover only. Text on crimson is white (contrast 5.0). Never use it for small text on black (contrast 3.9)
 
 ## Strategy
 

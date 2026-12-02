@@ -58,6 +58,17 @@ test("adds a card", async ({ page }) => {
   await expect(card(page, "Write release notes")).toContainText("Cover the main features.");
 });
 
+test("wraps a long unbroken title inside the card", async ({ page }) => {
+  const long = "https://example.com/" + "a".repeat(80);
+  const todo = column(page, "To Do");
+  await todo.getByRole("button", { name: "Add card" }).click();
+  await todo.getByRole("textbox", { name: "Card title" }).fill(long);
+  await todo.getByRole("button", { name: "Add card" }).click();
+  const heading = todo.getByRole("heading", { name: long });
+  await expect(heading).toBeVisible();
+  expect(await heading.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
 test("cancels adding a card", async ({ page }) => {
   const todo = column(page, "To Do");
   await todo.getByRole("button", { name: "Add card" }).click();
